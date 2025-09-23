@@ -1,16 +1,50 @@
-Python 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)] on win32
-Enter "help" below or click "Help" above for more information.
->>> 
-==================== RESTART: D:/passwordstrengthchecker.py ====================
-Traceback (most recent call last):
-  File "D:/passwordstrengthchecker.py", line 48, in <module>
-    if _name_ == "_main_":
-NameError: name '_name_' is not defined. Did you mean: '__name__'?
->>> 
-=========== RESTART: D:/passwordstrengthchecker.py ===========
->>> 
-=========== RESTART: D:/passwordstrengthchecker.py ===========
->>> 
-=========== RESTART: D:/passwordstrengthchecker.py ===========
-Enter your password: jhg675656
-Moderate password
+# Password Strength Checker Skeleton Program
+
+def check_password_strength(password):
+    """
+    Function to check the strength of a given password.
+    Criteria can include length, uppercase, lowercase, digits, special characters, etc.
+    """
+    strength = 0
+    
+    # Check if password length is sufficient
+    if len(password) >= 8:
+        strength += 1
+    
+    # Check for uppercase letters
+    if any(char.isupper() for char in password):
+        strength += 1
+    
+    # Check for lowercase letters
+    if any(char.islower() for char in password):
+        strength += 1
+    
+    # Check for digits
+    if any(char.isdigit() for char in password):
+        strength += 1
+    
+    # Check for special characters
+    special_characters = "!@#$%^&*()-_=+[]{}|;:'\",.<>?/`~"
+    if any(char in special_characters for char in password):
+        strength += 1
+    
+    return strength
+
+def main():
+    # Input from user
+    password = input("Enter your password: ")
+    
+    # Check password strength
+    strength = check_password_strength(password)
+    
+    # Output result
+    if strength >= 4:
+        print("Strong password")
+    elif strength == 3:
+        print("Moderate password")
+    else:
+        print("Weak password")
+
+if __name__ == "__main__":
+    
+
